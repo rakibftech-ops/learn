@@ -1,0 +1,60 @@
+<script>
+    jQuery(document).ready(function () {
+        jQuery('[data-showme="elite"]').addClass('add');
+        jQuery('[data-showme]').on('click', function () {
+            jQuery('[data-showme]').removeClass('add');
+            var showme = jQuery(this).attr('data-showme')
+            jQuery('.all-content').hide()
+            jQuery('#' + showme).show()
+            jQuery(this).addClass('add');
+        })
+
+        jQuery('[data-showfaq="general"]').addClass('add');
+        jQuery('[data-showfaq]').on('click', function () {
+            jQuery('[data-showfaq]').removeClass('add');
+            var showme = jQuery(this).attr('data-showfaq')
+            jQuery('.all-content-ac').hide()
+            jQuery('#' + showme).show()
+            jQuery(this).addClass('add');
+        })
+        jQuery(".elementor-button").each(function () {
+            let buttonID = jQuery(this).attr("id"); // Get the <a> ID
+            if (buttonID) {
+                jQuery(this).find(".elementor-button-text").attr("id", buttonID); // Assign to <span>
+            }
+        });
+    })
+
+
+    document.addEventListener("DOMContentLoaded", function () {
+        // Select all buttons that have an ID following the course slug format
+        const enrollButtons = document.querySelectorAll("[id^='1-mock-interview-with-faang-experts'], [id^='3-mock-interviews-with-faang-experts']");
+
+        enrollButtons.forEach(button => {
+            button.addEventListener("click", function (event) {
+                event.preventDefault();
+
+                const courseSlug = this.id;
+
+                if (courseSlug) {
+                    localStorage.setItem("selectedCourseSlug", courseSlug);
+                }
+                window.location.href = "/complete-your-payment";
+            });
+        });
+    });
+
+    function getQueryParam(param) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(param);
+    }
+
+    // Retrieve irclickid from URL
+    const irclickid = getQueryParam("irclickid");
+
+    // Save irclickid to cookies if it exists
+    if (irclickid) {
+        document.cookie = `irclickid=${irclickid}; path=/`;
+    }
+
+</script>

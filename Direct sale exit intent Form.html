@@ -1,0 +1,128 @@
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/intlTelInput.min.js"></script>
+      
+            <script>
+                window.addEventListener("DOMContentLoaded", function () {
+									const input = document.querySelector("#phone-number");
+									const phoneNumber = window.intlTelInput(input, {
+										initialCountry: "auto",
+										geoIpLookup: function(callback) {
+											fetch("https://ipapi.co/json")
+												.then(res => res.json())
+												.then(data => callback(data.country_code))
+												.catch(() => callback("us"));
+										},
+										utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js",
+									});
+                	let params = [];
+                  try {
+                    params = read_cookie("v_latest") || getParams()
+                    bake_cookie("v_latest", params);
+                  } catch (error) {
+                    console.error("Error while reading cookie", error);
+                  }
+								document.querySelector('#direct-sales-exit-intent-inner-ctn').classList.remove("mx-widght-limit")
+                document.getElementById("contact-form").addEventListener("submit", async function (event) {
+                    event.preventDefault(); // Prevent default form submit
+                
+                    const fullNameInput = document.getElementById("full-name");
+                    const emailInput = document.getElementById("email-id");
+                    const phoneInput = document.getElementById("phone-number");
+                		const fullNumber = phoneNumber.getNumber();
+										console.log("fullNumber",fullNumber) 
+                    const fullName = fullNameInput.value.trim();
+                    const email = emailInput.value.trim();
+                    const phone = phoneInput.value.trim();
+                
+                    const fullNameError = document.getElementById("full-name-error");
+                    const emailError = document.getElementById("email-error");
+                    const phoneError = document.getElementById("phone-error");
+                
+                    // Reset errors
+                    fullNameError.textContent = "";
+                    emailError.textContent = "";
+                    phoneError.textContent = "";
+                
+                    let isValid = true;
+                
+                    if (!fullName) {
+                        fullNameError.textContent = "Full name is required.";
+                        isValid = false;
+                    }
+    
+                    if(!email) {
+                        emailError.textContent = "Email address is required.";
+                        isValid = false;
+                    }
+                
+                    if (email && !validateEmail(email)) {
+                        emailError.textContent = "Enter a valid email address.";
+                        isValid = false;
+                    }
+                
+                    if (!phone) {
+                        phoneError.textContent = "Phone Number is required.";
+                        isValid = false;
+                    }
+    
+                    if (phone && !validatePhone(phone)) {
+                        phoneError.textContent = "Enter a valid phone number.";
+                        isValid = false;
+                    }
+                
+                    if (!isValid) return;
+                    const [firstName, ...rest] = fullName.split(" ");
+                    const lastName = rest.join(" ");
+                    const utm_medium = decodeURIComponent(params['utm_medium'] || "");
+                    const utm_term = decodeURIComponent(params['utm_term'] || "");
+										const utm_source = decodeURIComponent(params['utm_source'] || "Organic");
+										const utm_campaign = decodeURIComponent(params['utm_campaign'] || "");
+                    // Create payload
+                    const payload = {
+                        "First Name": firstName,
+                        "Last Name": lastName || "",
+                        "Email Address": email,
+                        "utm_source": utm_source,
+                        "utm_medium": utm_medium,
+                        "utm_campaign": utm_campaign,
+                        "utm_term": utm_term,
+                        "user_agent": navigator.userAgent,
+                        "user_id": visitor_id,
+                        "user_timezone": Intl.DateTimeFormat().resolvedOptions().timeZone,
+                        "v_country": v_country,
+                        "phone_number_full": fullNumber,
+                         origin: window.location.origin
+                    };
+
+                    try {
+                        const response = await fetch("https://hooks.zapier.com/hooks/catch/11068981/2joiej9", {
+                            method: "POST",
+														mode: "no-cors",
+                            headers: {
+                                "Content-Type": "application/json",
+                                 "Origin": window.location.origin
+                            },
+                            body: JSON.stringify(payload),
+                        });
+    
+                        document.querySelector('.popup-box').style.display = 'none';
+                        document.querySelector('.success-box').style.display = 'block';
+												document.querySelector('#direct-sales-exit-intent-inner-ctn').classList.add("mx-widght-limit")
+                    } catch (error) {
+                        console.error(error);
+                    }
+            });
+					
+            // Email validation
+            function validateEmail(email) {
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+
+            // Phone number validation (basic)
+            function validatePhone(phone) {
+                const re = /^[0-9]{7,15}$/;
+                return re.test(phone.replace(/\D/g, ""));
+            }
+
+		});
+</script>

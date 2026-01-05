@@ -1,0 +1,55 @@
+<!-- webinar-type-ab-testing.html -->
+<script nitro-exclude>
+  (function () {
+    const FLAGS_COOKIE = "webinar_type_ab_flags";
+
+    const abConfig = [{
+      paths: ["/course/edgeup"],
+      key: "edgeup_split_id",
+      threshold: 50, // % for variant
+      control: null,
+      variant: "REGULAR"
+    }, {
+      paths: ["/agentic-ai-career-boost"],
+      key: "agentic_ai_split_id",
+      threshold: 25,
+      control: null,
+      variant: "SWITCH_UP"
+    }];
+
+    function readFlags() {
+      const m = document.cookie.match('(?:^|; )' + FLAGS_COOKIE + '=([^;]*)');
+      if (!m) return {};
+      try { return JSON.parse(decodeURIComponent(m[1])); } catch (error) {
+        console.error("Error parsing flags cookie", error);
+        return {};
+      }
+    }
+
+    function writeFlags(flags) {
+      const val = encodeURIComponent(JSON.stringify(flags));
+      const exp = new Date(Date.now() + 90*24*60*60*1000).toUTCString();
+      document.cookie = FLAGS_COOKIE + "=" + val + "; expires=" + exp + "; path=/";
+    }
+
+    function getOrSetGroup(flags, key, threshold) {
+      if (flags[key]) return flags[key];
+      const group = Math.random() * 100 < threshold ? "variant" : "control";
+      flags[key] = group;
+      writeFlags(flags);
+      return group;
+    }
+
+    const path = window.location.pathname;
+    const config = abConfig.find(c => c.paths.includes(path));
+    if (!config) return;
+
+    const flags = readFlags();
+    const group = getOrSetGroup(flags, config.key, config.threshold);
+
+    if (config[group]) {
+      webinarType = config[group];
+      pageEnventName = null;
+    }
+  })();
+</script>

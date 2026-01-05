@@ -1,0 +1,437 @@
+<!-- Head Code (B) -->
+<!-- Learn head code start -->
+<meta content="initial-scale=1, maximum-scale=1" name="viewport" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.css" />
+
+<script src="https://cdn.jsdelivr.net/gh/bijoyhassan23/interviewik/intlTelInput.min.js"></script>
+<!-- Google Tag Manager -->
+<script>(function (w, d, s, l, i) {
+    w[l] = w[l] || []; w[l].push({
+      'gtm.start':
+        new Date().getTime(), event: 'gtm.js'
+    }); var f = d.getElementsByTagName(s)[0],
+      j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+        'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+  })(window, document, 'script', 'dataLayer', 'GTM-P335R9N');</script>
+<!-- End Google Tag Manager -->
+
+<script>
+  // Get all URl Params
+  function getAllUrlParams(url) {
+    let queryString = url ? url.split('?')[1] : window.location.search.slice(1);
+    let utmobj = {};
+    if (queryString) {
+      queryString = queryString.split('#')[0];
+      let arr = queryString.split('&');
+      for (let i = 0; i < arr.length; i++) {
+        let a = arr[i].split('=');
+        let paramName = a[0];
+        let paramValue = typeof (a[1]) === 'undefined' ? '' : a[1];
+        paramName = paramName.toLowerCase();
+        if (paramName.match(/\[(\d+)?\]$/)) {
+          let key = paramName.replace(/\[(\d+)?\]/, '');
+          if (!utmobj[key]) utmobj[key] = [];
+          if (paramName.match(/\[\d+\]$/)) {
+            let index = /\[(\d+)\]/.exec(paramName)[1];
+            utmobj[key][index] = paramValue;
+          } else {
+            utmobj[key].push(paramValue);
+          }
+        } else {
+          if (!utmobj[paramName]) {
+            utmobj[paramName] = paramValue; // Set the value for the first occurrence
+          } else {
+            // Just overwrite with the latest value for duplicate parameters (don't create an array)
+            utmobj[paramName] = paramValue; // Override with the last occurrence
+          }
+        }
+      }
+    }
+    return utmobj;
+  }
+
+  function getEventTitle(webinarType, event) {
+    // If the event exists, decode it and return
+    if (event) {
+      return decodeURIComponent(event);
+    }
+		
+		if(pageEnventName) return pageEnventName;
+
+    // Use the appropriate default title based on webinarType
+    switch (webinarType) {
+      case "CAREER_SESSION":
+        return eventTitleMap["CAREER_SESSION"];
+      case "SWITCH_UP":
+        return eventTitleMap["SWITCH_UP"];
+        case "Agentic_AI":
+        return eventTitleMap["Agentic_AI"];
+      case "ONE_TO_ONE_CONNECT":
+        return eventTitleMap["ONE_TO_ONE_CONNECT"];
+      default:
+        return eventTitleMap["REGULAR"];
+    }
+  };
+
+  const eventTitleMap = {
+    CAREER_SESSION: "Seize the AI Advantage: Strengthen Your Resume",
+    SWITCH_UP: "Uplevel your career with AI/ML/GenAI",
+    Agentic_AI: "Uplevel your career with AI/ML/GenAI",
+    ONE_TO_ONE_CONNECT: "How to Nail Your Next Tech/Product Interview",
+    REGULAR: "How to Nail your next Technical Interview",
+  };
+
+//   const EMAIL_REGEX = /^(?!-)(?!.*-$)(?!.*\.-)(?!.*-\.)[a-zA-Z0-9_%+]+(?:\.[a-zA-Z0-9_%+]+)*@(?:(?:gmail\.com)|(?:(?!gmail\.)(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+)([a-zA-Z]{2,}))$/;
+//   const EMAIL_REGEX = /^(?!-)(?!.*-$)(?!.*\.-)(?!.*-\.)(?!.*\.con$)[a-zA-Z0-9_%+-]+(?:\.[a-zA-Z0-9_%+]+)*@(?:(?:gmail\.com)|(?:(?!gmail\.)(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+)([a-zA-Z]{2,}))$/;
+const EMAIL_REGEX = /^(?!-)(?!.*-$)(?!.*\.-)(?!.*-\.)(?!.*\.con$)[a-zA-Z0-9_%+-]+(?:\.[a-zA-Z0-9_%+-]+)*@(?:(?:gmail\.com)|(?:(?!gmail\.)(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}))$/i;
+  window.EMAIL_REGEX = EMAIL_REGEX; 
+
+  let currentURlPrms = getAllUrlParams();
+  if (currentURlPrms.webinartype) {
+    webinarType = currentURlPrms?.webinartype?.toLocaleUpperCase();
+  }
+  let isSwitchUp = "No";
+  let v_timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  if (v_timezone === "Asia/Calcutta") v_timezone = "Asia/Kolkata";
+
+  let is_webinar_1o1_eligible = webinarType === "ONE_TO_ONE_CONNECT";
+
+  let eventName = getEventTitle(webinarType, currentURlPrms.event);
+
+  let referrer = document.referrer; // get refere page
+
+  let expdate = new Date();
+  expdate.setDate(expdate.getDate() + 90);
+
+  // this function will return the json
+  function read_cookie(name) {
+    var result = document.cookie.match(new RegExp(name + '=([^;]+)'));
+    result && (result = JSON.parse(result[1]));
+    return result;
+  }
+
+  // this return the cookie
+  function getCookie(cname) {
+    var name = cname + "=";
+    var ca = document.cookie.split(';');
+    for (var i = 0; i < ca.length; i++) {
+      var c = ca[i];
+      while (c.charAt(0) == ' ') {
+        c = c.substring(1);
+      }
+      if (c.indexOf(name) == 0) {
+        return c.substring(name.length, c.length);
+      }
+    }
+    return "";
+  }
+
+  // this will set the cookie
+  function setCookie(cname, cvalue) {
+      var d = new Date();
+      d.setTime(d.getTime() + (400 * 24 * 60 * 60 * 1000));
+      var expires = "expires=" + d.toUTCString();
+
+      var domainParts = document.location.hostname.split('.');
+      var baseDomain = domainParts.slice(-2).join('.')
+      var domain = "domain=." + baseDomain;
+      var sameSite = "SameSite=None; Secure";
+
+      document.cookie = cname + "=" + encodeURIComponent(cvalue) + ";" + expires + ";" + domain + ";path=/;" + sameSite;
+      // document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+  }
+
+  // // this will set the cookie
+  // function setCookie(cname, cvalue) {
+  //   var d = new Date();
+  //   d.setTime(d.getTime() + (365 * 24 * 60 * 60 * 1000));
+  //   var expires = "expires=" + d.toUTCString();
+  //   document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+  // }
+
+  // set the visitor id start-------------------------------
+  function create_UUID() {
+    var uuid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+      var r = Math.random() * 16 | 0;
+      var v = c == 'x' ? r : (r & 0x3 | 0x8);
+      return v.toString(16);
+    });
+    var timestamp = new Date().getTime();
+    return uuid + '-' + timestamp;
+  }
+
+
+  let visitor_id = getCookie("unique_visitor_id6");
+  let gaid, vgid;
+  if (!visitor_id) {
+    visitor_id = create_UUID();
+    setCookie("unique_visitor_id6", visitor_id);
+  }
+  function setClarityContext(uuid) {
+    try {
+      if (window.clarity) {
+        window.clarity("identify", uuid);
+        window.clarity("set", "uuid", uuid)
+      }
+    } catch (error) {
+      console.error("Clarity not found", error);
+    }
+  }
+  setClarityContext(visitor_id);
+  // set the visitor id end-------------------------------
+
+  // set the visitor Country start-------------------------------
+  async function getCountry() {
+    let response = await fetch("https://get.geojs.io/v1/ip/geo.json");
+    let data = await response.json();
+    let country = await data.country;
+    await setCookie("v_country", country);
+    v_country = country;
+    v_timezone = data.timezone;
+		if(window.location.pathname.includes("/event/build-ai-agents-from-scratch")){
+      if (v_country === "India"){
+        webinarType = "REGULAR";
+      }
+    }
+  }
+  let v_country = getCookie('v_country');
+  getCountry();
+  // set the visitor Country End-------------------------------
+
+  // organic cookie start ------------------------------------------------------------
+  function bake_cookie(name, value) {
+      var utmstring = value;
+      utmstring.timestamp = Date.now();
+
+      var domainParts = document.location.hostname.split('.');
+      var domain = domainParts.slice(-2).join('.')
+
+      var cookie = [
+        name, 
+        '=', JSON.stringify(utmstring), 
+        ';expires', '=', expdate.toGMTString(), 
+        '; domain=.', domain, 
+        '; path=/',
+        '; SameSite=None; Secure'    
+      ].join('');
+      document.cookie = cookie;
+      // setHiddenFields(utmstring);
+  }
+
+  // // organic cookie start ------------------------------------------------------------
+  // function bake_cookie(name, value) {
+  //   var utmstring = value;
+  //   utmstring.timestamp = Date.now();
+  //   var cookie = [
+  //       name, '=', JSON.stringify(utmstring),
+  //       ';expires=', expdate.toUTCString(),
+  //       ';path=/'
+  //   ].join('');
+  //   document.cookie = cookie;
+  //   // setHiddenFields(utmstring);
+  // }
+
+  function bake_organic_cookie() {
+    const referrer = document.referrer;
+    const now = Date.now();
+    const organicEntry = {
+      utm_source: "Learn",
+      utm_medium: "",
+      utm_campaign: "",
+      utm_adset: "",
+      utm_content: "",
+      utm_term: "",
+      timestamp: now,
+    };
+
+    // Check if the referrer is from a different host
+    if (!referrer || referrer.indexOf(window.location.host.toString()) === -1) {
+      bake_cookie("v_latest", organicEntry);
+    }
+  }
+  // set bake_organic_cookie
+  let r_visit = read_cookie("v_latest");
+  r_visit = { ...r_visit, ...currentURlPrms };
+
+  bake_cookie("v_latest", r_visit);
+  // let r_visit = currentURlPrms;
+  // if (Object.keys(r_visit).length === 0) {
+  //   bake_organic_cookie()
+  // } else {
+  //   bake_cookie("v_latest", r_visit);
+  // }
+
+  // organic cookie end ------------------------------------------------------------
+
+  if ((referrer != "") && (referrer.indexOf(window.location.host.toString()) == -1) && (referrer.indexOf("calendly.com") == -1)) {
+    if (window.location.pathname == '/') {
+      setCookie("ik-landingpage", '/home');
+    }
+    else {
+      let landingPage = location.pathname;
+      landingPage = landingPage.endsWith("/") ? landingPage.slice(0, -1) : landingPage;
+      setCookie("ik-landingpage", landingPage);
+    }
+  }
+
+
+  let page_url = window.location.href;
+  page_url = ((location.pathname != "/") && page_url.endsWith("/")) ? page_url.slice(0, -1) : page_url;
+
+  let cta_lp = window.location.pathname;
+  cta_lp = (cta_lp.endsWith("/") && (cta_lp != "/")) ? cta_lp.slice(0, -1) : cta_lp;
+
+  function getDeviceType() {
+    var userAgent = navigator.userAgent;
+    if (/mobile/i.test(userAgent)) {
+      return 'Mobile';
+    } else if (/iPad|Android|Touch/i.test(userAgent)) {
+      return 'Tablet';
+    } else {
+      return 'Desktop';
+    }
+  }
+
+  let webinarSlots = [];
+  const webNearLoadedEv = new CustomEvent("webNearLoaded");
+  const geoLoaded = new CustomEvent("geoLoaded");
+</script>
+
+
+<!-- Note: Movved this logic to expert-insight-ab file -->
+<!-- <script>
+  let gqlPopUpValue = parseInt(getCookie("gql_popup_value"));
+
+  if(!gqlPopUpValue){
+    gqlPopUpValue = Math.floor(Math.random() * 100);
+    setCookie("gql_popup_value", gqlPopUpValue);
+  }
+
+  gqlPopUpValue = gqlPopUpValue <= 20;
+
+</script> -->
+
+<script>
+  // Ip address
+  let userIpAndBrowserInfo = {}
+
+  try{
+    userIpAndBrowserInfo = {
+      ipAddress: "",
+      ...getBrowserDetails()
+    }
+  }catch(error){
+    console.error("Error getting browser details", error);
+    userIpAndBrowserInfo = {
+      ipAddress: "",
+      browserName: "", 
+      browserVersion: "" 
+    }
+  }
+
+  function getBrowserDetails() {
+    const ua = navigator.userAgent;
+    let browserName = "Unknown";
+    let version = "Unknown";
+
+    if (ua.indexOf("Firefox") > -1) {
+      browserName = "Firefox";
+      version = ua.split("Firefox/")[1];
+    } else if (ua.indexOf("Chrome") > -1 && ua.indexOf("Edg/") === -1) {
+      browserName = "Chrome";
+      version = ua.split("Chrome/")[1].split(" ")[0];
+    } else if (ua.indexOf("Safari") > -1 && ua.indexOf("Chrome") === -1) {
+      browserName = "Safari";
+      version = ua.split("Version/")[1].split(" ")[0];
+    } else if (ua.indexOf("Edg/") > -1) {
+      browserName = "Edge";
+      version = ua.split("Edg/")[1];
+    } else if (ua.indexOf("Trident/") > -1) {
+      browserName = "Internet Explorer";
+      version = ua.split("rv:")[1].split(")")[0];
+    }
+
+    return { browserName: browserName, browserVersion: version };
+  }
+
+  (async function () {
+    const apiURL = 'https://api.ipify.org?format=json';
+    try {
+      const response = await fetch(apiURL);
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! Status: ${response.status}`);
+      }
+      const data = await response.json();
+      userIpAndBrowserInfo.ipAddress = data.ip;
+
+    } catch (error) {
+      console.error('Error fetching IP address:', error);
+    }
+  })();
+
+  function intlTelInputCheckFun(callBack) {
+    if (window.intlTelInput) {
+      return callBack();
+    } else {
+      let temp = setTimeout(function () {
+        intlTelInputCheckFun(callBack);
+      }, 200)
+    }
+  }
+
+
+  async function bookSlot(email, slotId) {
+    const url = `https://${window.location.host.includes("wpcomstaging") ? "uptest" : "uplevel"}.interviewkickstart.com/api/v1/webinar_connect/book-slot/`;
+    const payload = {
+      slot_id: parseInt(slotId),
+      email: email,
+    };
+    const requestOptions = {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+      redirect: "follow",
+    };
+
+    try {
+      const res = await fetch(url, requestOptions);
+      const data = await res.json();
+      return data;
+    } catch (err) {
+      console.error("Something went wrong while calling webinar_connect/book-slot api", err);
+      return new Promise((res, rej) => res());
+    }
+  }
+
+
+  function intlTelFunCheck(callBack) {
+    return new Promise(function (res, rej) {
+      if (typeof intlTelInputUtils !== "undefined") {
+        callBack();
+        res();
+      } else {
+        let temp = setInterval(function () {
+          if (typeof intlTelInputUtils !== "undefined") {
+            callBack();
+            clearInterval(temp);
+            res();
+          }
+        }, 200)
+      }
+    })
+  }
+
+
+  // WhatsApp button Cokkie
+//   let whatsappConsentABTestFlag = parseInt(getCookie("whatsapp_consent_ab"));
+//   if(!whatsappConsentABTestFlag){
+//       whatsappConsentABTestFlag = Math.floor(Math.random() * 100);
+//       setCookie("whatsapp_consent_ab", whatsappConsentABTestFlag);
+//   }
+//   whatsappConsentABTestFlag = whatsappConsentABTestFlag >= 80; // change the threshold value
+//   whatsappConsentABTestFlag = false; 
+</script>
+<!-- Learn head code end -->

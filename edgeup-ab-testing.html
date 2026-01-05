@@ -1,0 +1,44 @@
+<script nitro-exclude>
+  (function () {
+    const COOKIE_NAME = "edgeup_split_id";
+    const SPLIT_THRESHOLD = 100;
+
+    function getCookie(name) {
+      const m = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+      return m ? decodeURIComponent(m[1]) : null;
+    }
+
+    function setCookie(name, value) {
+      const expires = new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toUTCString();
+      document.cookie = name + "=" + encodeURIComponent(value) + "; expires=" + expires + "; path=/";
+    }
+
+    function isVariant() {
+      if (window.location.search.includes("testbot=true")) return false;
+
+      let val = getCookie(COOKIE_NAME);
+
+      // Already migrated
+      if (val === "control") return false;
+			
+// 			TODO: this is temporary. we want to all traffic to be control as of now. 
+//       if (val === "variant") return true;  // ❌ disabled: force control
+
+      // Old numeric cookie → migrate
+      if (val && !isNaN(val)) {
+        const flag = parseInt(val, 10) >= SPLIT_THRESHOLD ? "variant" : "control";
+        setCookie(COOKIE_NAME, flag);
+        return flag === "variant";
+      }
+
+      // New user
+      const flag = Math.floor(Math.random() * 100) >= SPLIT_THRESHOLD ? "variant" : "control";
+      setCookie(COOKIE_NAME, flag);
+      return flag === "variant";
+    }
+
+    if (isVariant()) {
+      webinarType = "REGULAR";
+    }
+  })();
+</script>
