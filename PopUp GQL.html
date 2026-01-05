@@ -221,6 +221,7 @@
           // 'Domain Switch': '',
           salesforce_uuid: webNearInfo.salesforce_uuid,
           "GA_event_id": Date.now(),
+          ...(window.updateZapPayload || {}),
         };
 
         try {

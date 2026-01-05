@@ -131,6 +131,7 @@
                 'Laid Off': true,
                 'Is Student': getIsStudent.checked,
                 salesforce_uuid: decodeURIComponent(utmparams['salesforce_uuid'] || ""),
+                ...(window.updateZapPayload || {}),
             };
 
             try {

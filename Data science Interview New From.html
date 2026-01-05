@@ -288,7 +288,8 @@
         "phone_number_full": webNearInfo2.fPhoneNumber,
         "is_exit_intent_popup": webNearInfo2.is_exit_intent_popup,
         "irclickid": webNearInfo2.irclickid,
-        ...userIpAndBrowserInfo
+        ...userIpAndBrowserInfo,
+        ...(window.updateZapPayload || {}),
       };
 
 
@@ -557,6 +558,7 @@
           'Is Student': v2IsStudent,
           salesforce_uuid: webNearInfo2.salesforce_uuid,
           GA_event_id: Date.now(),
+          ...(window.updateZapPayload || {}),
         };
 
         try {

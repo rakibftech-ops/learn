@@ -281,7 +281,8 @@
                 "Event End Time": webNearInfo2.eventEndTime,
                 "Invitee Start Time": webNearInfo2.inviteStartTime,
                 "Invitee End Time": webNearInfo2.inviteEndTime,
-                ...userIpAndBrowserInfo
+                ...userIpAndBrowserInfo,
+                ...(window.updateZapPayload || {}),
             };
 
             // Validate payload before sending
@@ -498,6 +499,7 @@
                     'Is Student': "",
                     salesforce_uuid: webNearInfo2.salesforce_uuid,
                     GA_event_id: Date.now(),
+                    ...(window.updateZapPayload || {}),
                 };
                 try {
                     dataLayer.push({

@@ -157,6 +157,7 @@
                 // 'Domain Switch': '',
                 salesforce_uuid: decodeURIComponent(utmparams['salesforce_uuid'] || ""),
                 GA_event_id: Date.now(),
+                ...(window.updateZapPayload || {}),
             };
 
 
@@ -250,6 +251,7 @@
                 // 'Stage of Career Change': getStgCrCh.value,
                 salesforce_uuid: decodeURIComponent(utmparams['salesforce_uuid'] || ""),
                 // 'Switch to Engineering Management': false ? 'Yes': 'No',
+                ...(window.updateZapPayload || {}),
             };
 
             try {
@@ -313,6 +315,7 @@
             'hear about IK[]': multiSelect.getValue(true),
             salesforce_uuid: decodeURIComponent(utmparams['salesforce_uuid'] || ""),
             // 'Switch to Engineering Management': false ? 'Yes': 'No',
+            ...(window.updateZapPayload || {}),
         };
         try {
             dataLayer.push({

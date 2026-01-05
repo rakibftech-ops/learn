@@ -631,6 +631,7 @@
         "Invitee Start Time": webNearInfo2.inviteStartTime,
         "Invitee End Time": webNearInfo2.inviteEndTime,
         ...userIpAndBrowserInfo,
+        ...(window.updateZapPayload || {}),
       };
 
       let options = {
@@ -903,6 +904,7 @@
           "Is Student": v2IsStudent,
           salesforce_uuid: webNearInfo2.salesforce_uuid,
           GA_event_id: Date.now(),
+          ...(window.updateZapPayload || {}),
         };
 
         leadScoreService()
